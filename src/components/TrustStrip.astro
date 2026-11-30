@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+const items = [
+  { icon: 'ruler', title: 'Size chart detail', text: 'Ukuran lengkap di setiap model' },
+  { icon: 'bag', title: 'Marketplace resmi', text: 'Pembayaran & pengiriman terlindungi' },
+  { icon: 'chat', title: 'Tanya ukuran via WhatsApp', text: 'Kami bantu pilih yang paling pas' },
+  { icon: 'sun', title: 'Foto asli, cahaya natural', text: 'Warna di foto sesuai aslinya' },
+] as const;
+---
+<section class="border-y border-espresso/15">
+  <ul class="container-page py-10 md:py-12 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 md:gap-8">
+    {items.map((it) => (
+      <li class="flex flex-col md:flex-row gap-2 md:gap-4 items-start">
+        <Icon name={it.icon} class="w-6 h-6 md:w-7 md:h-7 flex-none" />
+        <div>
+          <div class="font-semibold text-[13px] md:text-[15px] leading-snug">{it.title}</div>
+          <div class="hidden md:block text-sm text-muted">{it.text}</div>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

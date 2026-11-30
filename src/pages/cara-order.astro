@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Faq from '../components/Faq.astro';
+import MarketplaceButtons from '../components/MarketplaceButtons.astro';
+import { whatsappLink } from '../data/site';
+
+const steps = [
+  { title: 'Pilih model & warna', text: 'Buka halaman model, lihat foto tiap warna, dan cek size chart-nya.' },
+  { title: 'Klik tombol marketplace', text: 'Pilih Shopee, TikTok Shop, atau Tokopedia — kamu diarahkan ke listing resmi kami.' },
+  { title: 'Pilih varian & checkout', text: 'Pilih warna dan ukuran yang sama di marketplace, lalu bayar seperti biasa.' },
+  { title: 'Lacak pesananmu', text: 'Status pengiriman bisa dipantau langsung di aplikasi marketplace.' },
+];
+const measure = [
+  { part: 'Lingkar dada', how: 'Lingkarkan meteran di bagian dada yang paling penuh, sejajar lantai.' },
+  { part: 'Lingkar pinggang', how: 'Lingkarkan meteran di bagian pinggang paling kecil, biasanya sedikit di atas pusar.' },
+  { part: 'Panjang dress', how: 'Ukur dari titik bahu tertinggi lurus ke bawah sampai panjang yang diinginkan.' },
+  { part: 'Panjang lengan', how: 'Ukur dari ujung bahu sampai pergelangan tangan.' },
+];
+---
+<BaseLayout title="Cara Order & FAQ" description="Cara membeli dress Meld & Co melalui marketplace, panduan mengukur badan, dan pertanyaan yang sering ditanyakan.">
+  <section class="container-page pt-6 md:pt-10 pb-12 md:pb-16">
+    <div class="max-w-3xl flex flex-col gap-5">
+      <span class="eyebrow">Cara Order</span>
+      <h1 class="display text-[44px] md:text-7xl">Belanja dengan tenang.</h1>
+      <p class="text-muted text-[17px] max-w-xl">Website ini adalah katalog Meld &amp; Co. Semua pembelian diproses di marketplace resmi kami, jadi pembayaran dan pengirimanmu tetap terlindungi.</p>
+    </div>
+  </section>
+
+  <section class="container-page pb-16 md:pb-24">
+    <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-espresso/20 pt-10">
+      {steps.map((s, i) => (
+        <li class="flex flex-col gap-2">
+          <span class="font-serif text-5xl text-mocha">{i + 1}</span>
+          <span class="font-semibold">{s.title}</span>
+          <span class="text-sm text-muted">{s.text}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="size-guide" class="bg-sand py-16 md:py-24 scroll-mt-6">
+    <div class="container-page grid md:grid-cols-[1fr_2fr] gap-8 md:gap-16">
+      <div class="flex flex-col gap-4">
+        <span class="eyebrow">Panduan Ukuran</span>
+        <h2 class="display text-[34px] md:text-5xl">Cara mengukur badan</h2>
+        <p class="text-muted">Gunakan meteran kain, ukur di atas pakaian tipis. Size chart tiap model ada di halaman produknya.</p>
+      </div>
+      <dl class="border-t border-espresso/20">
+        {measure.map((m) => (
+          <div class="grid sm:grid-cols-[180px_1fr] gap-1 sm:gap-6 py-5 border-b border-espresso/20">
+            <dt class="font-serif text-[22px]">{m.part}</dt>
+            <dd class="text-muted">{m.how}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section id="faq" class="max-w-3xl mx-auto px-6 md:px-8 py-16 md:py-24 flex flex-col gap-8 scroll-mt-6">
+    <h2 class="display text-[34px] md:text-5xl">Pertanyaan yang sering ditanyakan</h2>
+    <Faq />
+    <p class="text-muted">Pertanyaanmu belum terjawab? <a href={whatsappLink('Halo Meld & Co, saya mau bertanya.')} target="_blank" rel="noopener" class="underline underline-offset-4 text-espresso" data-track="whatsapp" data-track-label="faq">Chat kami di WhatsApp</a>.</p>
+  </section>
+
+  <section class="bg-mauve px-6 py-16 md:py-20">
+    <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-6">
+      <h2 class="display text-[34px] md:text-5xl">Kunjungi toko resmi kami</h2>
+      <div class="w-full sm:w-auto"><MarketplaceButtons theme="onMauve" trackLabel="cara-order" /></div>
+    </div>
+  </section>
+</BaseLayout>

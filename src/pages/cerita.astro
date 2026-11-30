@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+---
+<BaseLayout title="Cerita Kami" description="Cerita di balik Meld & Co — siapa kami, bagaimana kami memilih bahan, dan dress seperti apa yang ingin kami buat.">
+  <section class="container-page pt-6 md:pt-10 pb-16 md:pb-24">
+    <div class="max-w-3xl flex flex-col gap-6">
+      <span class="eyebrow">Cerita Kami</span>
+      <h1 class="display text-[46px] md:text-7xl">Siapa di balik <em class="whitespace-nowrap">Meld &amp; Co.</em></h1>
+      <p class="font-serif text-2xl md:text-3xl leading-snug">“Meld” berarti menyatu — dress yang menyatu dengan ritme harimu.</p>
+    </div>
+  </section>
+
+  <div class="md:w-full md:max-w-[80rem] md:mx-auto md:px-8 h-[420px] md:h-[640px]">
+    <Photo alt="Founder Meld & Co di studio" tone="#E2CFC6" label="Foto founder · di studio" dress={false} />
+  </div>
+
+  <section class="container-page py-16 md:py-24 grid md:grid-cols-[1fr_2fr] gap-8 md:gap-16">
+    <h2 class="display text-[34px] md:text-5xl">Awal mula</h2>
+    <div class="flex flex-col gap-5 text-[17px] text-muted max-w-2xl">
+      <p>[Paragraf 1 — kenapa kamu memulai Meld &amp; Co. Ceritakan momen atau kegelisahan yang membuatmu ingin membuat dress sendiri.]</p>
+      <p>[Paragraf 2 — apa yang membuat Meld &amp; Co berbeda: cara memilih kain, potongan, atau proses pembuatan.]</p>
+    </div>
+  </section>
+
+  <section class="bg-sand py-16 md:py-24">
+    <div class="container-page grid md:grid-cols-2 gap-8 md:gap-14 items-center">
+      <div class="h-[360px] md:h-[520px]"><Photo alt="Proses memilih kain dan pola" tone="#D9D3C2" label="Proses · kain & pola" dress={false} /></div>
+      <div class="flex flex-col gap-5">
+        <h2 class="display text-[34px] md:text-5xl">Cara kami membuat</h2>
+        <p class="text-muted text-[17px]">[Ceritakan proses: dari memilih bahan, membuat pola, menjahit, sampai pengecekan sebelum dikirim.]</p>
+        <a href="/#koleksi" class="btn btn-primary self-start">Lihat Koleksi</a>
+      </div>
+    </div>
+  </section>
+
+  <TrustStrip />
+</BaseLayout>

@@ -1,0 +1,42 @@
+---
+// Menampilkan foto. Jika `src` kosong, tampil placeholder berwarna + label arahan foto.
+interface Props {
+  src?: string;
+  alt: string;
+  tone?: string;
+  label?: string;
+  class?: string;
+  eager?: boolean;
+  dress?: 'lg' | 'md' | 'sm' | false;
+}
+const { src, alt, tone = '#E8DCCD', label, class: className = '', eager = false, dress = 'md' } = Astro.props;
+const dressSize = { lg: 'w-36', md: 'w-20', sm: 'w-14' };
+---
+{src ? (
+  <img
+    src={src}
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={eager ? 'high' : 'auto'}
+    class:list={['block w-full h-full object-cover', className]}
+  />
+) : (
+  <div
+    role="img"
+    aria-label={alt}
+    class:list={['photo-frame relative flex items-center justify-center w-full h-full text-espresso', className]}
+    style={`background:${tone}`}
+  >
+    {dress && (
+      <svg viewBox="0 0 120 200" class:list={[dressSize[dress], 'h-auto opacity-50']} fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+        <path d="M46 8 C46 20 52 26 60 26 C68 26 74 20 74 8" />
+        <path d="M46 8 L38 14 L40 60 C40 66 44 70 44 76 L16 192 L104 192 L76 76 C76 70 80 66 80 60 L82 14 L74 8" />
+        <path d="M44 76 L76 76" />
+      </svg>
+    )}
+    {label && (
+      <span class="absolute left-4 bottom-4 text-[11px] tracking-[0.16em] uppercase">{label}</span>
+    )}
+  </div>
+)}

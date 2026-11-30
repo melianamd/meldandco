@@ -1,0 +1,275 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Photo from '../../components/Photo.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import MarketplaceButtons from '../../components/MarketplaceButtons.astro';
+import Icon from '../../components/Icon.astro';
+import { products, formatPrice, type Product } from '../../data/products';
+import { site, whatsappLink } from '../../data/site';
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+interface Props { product: Product; }
+const { product } = Astro.props;
+const others = products.filter((p) => p.slug !== product.slug);
+const firstColor = product.colors[0];
+const defaultSize = product.sizes[Math.min(1, product.sizes.length - 1)];
+
+// Data untuk script ganti warna (link marketplace per warna, jika ada)
+const clientData = {
+  name: product.name,
+  slug: product.slug,
+  whatsappBase: `https://wa.me/${site.whatsapp}?text=`,
+  colors: product.colors.map((c) => ({
+    name: c.name,
+    slug: c.slug,
+    links: Object.fromEntries(
+      (Object.keys(site.marketplaces) as (keyof typeof site.marketplaces)[]).map((k) => [
+        k,
+        c.links?.[k] || product.links[k] || site.marketplaces[k].url,
+      ]),
+    ),
+  })),
+};
+
+const waMessage = `Halo Meld & Co, saya mau tanya ${product.name} warna ${firstColor.name} ukuran ${defaultSize}.`;
+const styling = [
+  { label: 'Ke kantor', tone: '#E6D8C7' },
+  { label: 'Akhir pekan', tone: '#D8C2C3' },
+  { label: 'Acara keluarga', tone: '#D9D3C2' },
+];
+---
+<BaseLayout title={product.name} description={product.summary} image={firstColor.images[0] || undefined}>
+  <nav aria-label="Breadcrumb" class="container-page pb-4 md:pb-6 text-[13px] text-muted flex gap-2">
+    <a href="/#koleksi" class="hover:text-espresso underline underline-offset-4">Koleksi</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{product.name}</span>
+  </nav>
+
+  <section class="md:w-full md:max-w-[80rem] md:mx-auto md:px-8 pb-16 md:pb-24">
+    <div class="flex flex-col lg:flex-row gap-8 lg:gap-14 lg:items-start">
+
+      <!-- GALERI: satu galeri per warna, yang aktif saja yang tampil -->
+      <div class="lg:flex-[1.3_1_480px] min-w-0">
+        {product.colors.map((c, ci) => (
+          <div data-gallery={ci} hidden={ci !== 0} class="flex flex-col-reverse md:flex-row gap-3 md:gap-4">
+            <div class="flex md:flex-col gap-3 px-6 md:px-0 overflow-x-auto">
+              {c.images.length > 0
+                ? c.images.map((img, ii) => (
+                    <button type="button" class="flex-none w-[72px] md:w-[88px] aspect-[3/4] overflow-hidden" data-thumb data-src={img} aria-label={`Lihat foto ${ii + 1} ${product.name} ${c.name}`} aria-pressed={ii === 0 ? 'true' : 'false'}>
+                      <img src={img} alt="" loading="lazy" class="w-full h-full object-cover" />
+                    </button>
+                  ))
+                : [1, 0.75, 0.6].map((op) => (
+                    <div class="flex-none w-[72px] md:w-[88px] aspect-[3/4] photo-frame" style={`background:${c.tone};opacity:${op}`} aria-hidden="true"></div>
+                  ))}
+            </div>
+            <div class="w-full md:flex-1 h-[520px] md:h-[760px] min-w-0">
+              {c.images.length > 0 ? (
+                <img data-main-img src={c.images[0]} alt={`${product.name} warna ${c.name}`} loading={ci === 0 ? 'eager' : 'lazy'} class="w-full h-full object-cover" />
+              ) : (
+                <Photo alt={`${product.name} warna ${c.name}`} tone={c.tone} label={`Foto utama · warna ${c.name}`} dress="lg" />
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- INFO PRODUK -->
+      <div class="px-6 md:px-0 lg:flex-[1_1_380px] flex flex-col gap-7 min-w-0">
+        <div class="flex flex-col gap-2.5">
+          <span class="eyebrow">No. {product.no} · The Collection</span>
+          <h1 class="display text-[42px] md:text-[52px]">{product.name}</h1>
+          <span class="text-lg">{formatPrice(product.price)}</span>
+        </div>
+        <p class="text-muted">{product.summary}</p>
+
+        <fieldset class="flex flex-col gap-3">
+          <legend class="text-[13px] tracking-[0.12em] uppercase mb-3">Warna — <strong class="font-semibold" data-color-name>{firstColor.name}</strong></legend>
+          <div class="flex flex-wrap gap-2">
+            {product.colors.map((c, ci) => (
+              <button
+                type="button"
+                class="w-11 h-11 rounded-full p-[5px] shadow-[0_0_0_1px_rgb(59_47_42/0.2)] aria-pressed:shadow-[0_0_0_1.5px_#3B2F2A] transition-shadow"
+                aria-label={c.name}
+                aria-pressed={ci === 0 ? 'true' : 'false'}
+                data-swatch={ci}
+              >
+                <span class="block w-full h-full rounded-full shadow-[inset_0_0_0_1px_rgb(59_47_42/0.18)]" style={`background:${c.hex}`}></span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="flex flex-col gap-3">
+          <legend class="text-[13px] tracking-[0.12em] uppercase mb-3">Ukuran — <strong class="font-semibold" data-size-name>{defaultSize}</strong></legend>
+          <div class="flex flex-wrap gap-2">
+            {product.sizes.map((s) => (
+              <button
+                type="button"
+                class="min-w-14 h-12 px-4 border border-espresso text-sm tracking-[0.08em] aria-pressed:bg-espresso aria-pressed:text-cream hover:bg-sand aria-pressed:hover:bg-espresso transition-colors"
+                aria-pressed={s === defaultSize ? 'true' : 'false'}
+                data-size={s}
+              >{s}</button>
+            ))}
+          </div>
+          <a href="#size-chart" class="self-start text-[13px] underline underline-offset-4 hover:text-mocha">Lihat size chart</a>
+        </fieldset>
+
+        <div class="flex flex-col gap-2.5" data-buy>
+          <MarketplaceButtons links={product.links} layout="product" trackLabel="product-page" />
+          <p class="text-[13px] text-muted">Kamu akan diarahkan ke marketplace. Pilih warna <span data-color-name>{firstColor.name}</span> dan ukuran <span data-size-name>{defaultSize}</span> di sana.</p>
+        </div>
+
+        <a href={whatsappLink(waMessage)} target="_blank" rel="noopener" class="flex items-center gap-3 min-h-12 px-4 bg-sand hover:bg-[#E0D1BF] transition-colors text-sm" data-wa data-track="whatsapp" data-track-label="product-page">
+          <Icon name="chat" class="w-5 h-5" />
+          Ragu ukuran? Tanya kami via WhatsApp
+        </a>
+
+        <div class="border-t border-espresso/20">
+          <details class="faq-item border-b border-espresso/20 py-4" open>
+            <summary class="text-sm tracking-[0.1em] uppercase"><span>Bahan &amp; perawatan</span><Icon name="plus" class="faq-icon w-4 h-4" /></summary>
+            <p class="mt-2.5 text-muted text-[15px]">{product.material}</p>
+            <p class="mt-1.5 text-muted text-[15px]">{product.care}</p>
+          </details>
+          <details class="faq-item border-b border-espresso/20 py-4">
+            <summary class="text-sm tracking-[0.1em] uppercase"><span>Info model foto</span><Icon name="plus" class="faq-icon w-4 h-4" /></summary>
+            <p class="mt-2.5 text-muted text-[15px]">{product.modelInfo}</p>
+          </details>
+          <details class="faq-item border-b border-espresso/20 py-4">
+            <summary class="text-sm tracking-[0.1em] uppercase"><span>Pengiriman &amp; tukar ukuran</span><Icon name="plus" class="faq-icon w-4 h-4" /></summary>
+            <p class="mt-2.5 text-muted text-[15px]">Lihat detailnya di <a href="/cara-order#faq" class="underline underline-offset-4">halaman Cara Order</a>.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIZE CHART -->
+  <section id="size-chart" class="bg-sand py-16 md:py-24 scroll-mt-6">
+    <div class="max-w-5xl mx-auto px-6 md:px-8 flex flex-col gap-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div class="flex flex-col gap-2.5">
+          <span class="eyebrow">Size Chart</span>
+          <h2 class="display text-[36px] md:text-5xl">Temukan ukuran yang <em>pas.</em></h2>
+        </div>
+        <span class="text-sm text-muted">Semua ukuran dalam cm, diukur saat kain rata.</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[560px] border-collapse text-[15px] text-left">
+          <caption class="sr-only">Size chart {product.name}</caption>
+          <thead>
+            <tr class="border-b border-espresso">
+              {['Ukuran', 'Lingkar dada', 'Lingkar pinggang', 'Panjang dress', 'Panjang lengan'].map((h) => (
+                <th scope="col" class="py-3.5 px-3 font-semibold text-[13px] tracking-[0.1em] uppercase">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {product.sizeChart.map((r) => (
+              <tr class="border-b border-espresso/20">
+                <th scope="row" class="py-3.5 px-3 font-semibold">{r.size}</th>
+                <td class="py-3.5 px-3">{r.dada}</td>
+                <td class="py-3.5 px-3">{r.pinggang}</td>
+                <td class="py-3.5 px-3">{r.panjang}</td>
+                <td class="py-3.5 px-3">{r.lengan}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <a href="/cara-order#size-guide" class="text-link self-start">Cara mengukur badan</a>
+    </div>
+  </section>
+
+  <!-- STYLING -->
+  <section class="container-page py-16 md:py-24 flex flex-col gap-8">
+    <div class="flex flex-col gap-2.5">
+      <span class="eyebrow">Styling</span>
+      <h2 class="display text-[36px] md:text-5xl">Satu dress, <em>tiga suasana.</em></h2>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-4 md:gap-5">
+      {styling.map((s) => (
+        <div class="h-[360px] md:h-[420px]"><Photo alt={`${product.name} untuk ${s.label.toLowerCase()}`} tone={s.tone} label={s.label} dress={false} /></div>
+      ))}
+    </div>
+  </section>
+
+  <!-- MODEL LAINNYA -->
+  <section class="pb-20 md:pb-28">
+    <h2 class="container-page display text-[32px] md:text-[40px] mb-8">Model lainnya</h2>
+    <div class="scroll-row flex md:grid md:grid-cols-4 gap-4 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-6 md:scroll-px-0 px-6 md:w-full md:max-w-[80rem] md:mx-auto md:px-8 pb-2">
+      {others.map((p) => <ProductCard product={p} class="flex-none w-[200px] md:w-auto snap-start" />)}
+    </div>
+  </section>
+
+  <script type="application/json" id="product-data" set:html={JSON.stringify(clientData)} />
+</BaseLayout>
+
+<script>
+  type ColorData = { name: string; slug: string; links: Record<string, string> };
+  type Data = { name: string; slug: string; whatsappBase: string; colors: ColorData[] };
+
+  const dataEl = document.getElementById('product-data');
+  if (dataEl) {
+    const data: Data = JSON.parse(dataEl.textContent || '{}');
+    const swatches = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-swatch]'));
+    const sizes = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-size]'));
+    const galleries = Array.from(document.querySelectorAll<HTMLElement>('[data-gallery]'));
+    const buyLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-buy] [data-marketplace]'));
+    const waLink = document.querySelector<HTMLAnchorElement>('[data-wa]');
+
+    let colorIndex = 0;
+    let size = sizes.find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.size ?? '';
+
+    const render = () => {
+      const color = data.colors[colorIndex];
+      swatches.forEach((b, i) => b.setAttribute('aria-pressed', String(i === colorIndex)));
+      galleries.forEach((g, i) => (g.hidden = i !== colorIndex));
+      sizes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.size === size)));
+      document.querySelectorAll('[data-color-name]').forEach((el) => (el.textContent = color.name));
+      document.querySelectorAll('[data-size-name]').forEach((el) => (el.textContent = size));
+      buyLinks.forEach((a) => {
+        const key = a.dataset.marketplace!;
+        if (color.links[key]) a.href = color.links[key];
+        a.dataset.product = data.slug;
+        a.dataset.color = color.slug;
+      });
+      if (waLink) {
+        const msg = `Halo Meld & Co, saya mau tanya ${data.name} warna ${color.name} ukuran ${size}.`;
+        waLink.href = data.whatsappBase + encodeURIComponent(msg);
+      }
+    };
+
+    swatches.forEach((b, i) =>
+      b.addEventListener('click', () => {
+        colorIndex = i;
+        render();
+        const url = new URL(location.href);
+        url.searchParams.set('warna', data.colors[i].slug);
+        history.replaceState(null, '', url);
+      }),
+    );
+    sizes.forEach((b) => b.addEventListener('click', () => { size = b.dataset.size ?? size; render(); }));
+
+    // Klik thumbnail = ganti foto utama di galeri warna itu
+    galleries.forEach((g) => {
+      const main = g.querySelector<HTMLImageElement>('[data-main-img]');
+      const thumbs = g.querySelectorAll<HTMLButtonElement>('[data-thumb]');
+      thumbs.forEach((t) =>
+        t.addEventListener('click', () => {
+          if (main && t.dataset.src) main.src = t.dataset.src;
+          thumbs.forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
+        }),
+      );
+    });
+
+    // Buka langsung warna tertentu lewat link ?warna=dusty-mauve
+    const preset = new URLSearchParams(location.search).get('warna');
+    const presetIndex = data.colors.findIndex((c) => c.slug === preset);
+    if (presetIndex >= 0) colorIndex = presetIndex;
+    render();
+  }
+</script>

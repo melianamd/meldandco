@@ -1,0 +1,39 @@
+---
+// Tombol beli ke marketplace. Link kosong otomatis memakai link halaman toko di site.ts.
+import { site, type MarketplaceKey } from '../data/site';
+import type { MarketplaceLinks } from '../data/products';
+
+interface Props {
+  links?: MarketplaceLinks;
+  layout?: 'center' | 'product' | 'stack';
+  theme?: 'light' | 'onMauve';
+  trackLabel?: string;
+}
+const { links = {}, layout = 'center', theme = 'light', trackLabel = 'general' } = Astro.props;
+const keys = Object.keys(site.marketplaces) as MarketplaceKey[];
+const urlFor = (k: MarketplaceKey) => links[k] || site.marketplaces[k].url;
+const [first, ...rest] = keys;
+const primaryClass = theme === 'onMauve' ? 'btn btn-dark' : 'btn btn-primary';
+---
+{layout === 'product' ? (
+  <div class="flex flex-col gap-2.5">
+    <a href={urlFor(first)} target="_blank" rel="noopener" class={`${primaryClass} w-full min-h-14`} data-track="marketplace" data-marketplace={first} data-track-label={trackLabel}>
+      Beli di {site.marketplaces[first].label}
+    </a>
+    <div class="flex flex-wrap gap-2.5">
+      {rest.map((k) => (
+        <a href={urlFor(k)} target="_blank" rel="noopener" class="btn btn-outline flex-[1_1_150px]" data-track="marketplace" data-marketplace={k} data-track-label={trackLabel}>
+          {site.marketplaces[k].label}
+        </a>
+      ))}
+    </div>
+  </div>
+) : (
+  <div class:list={['flex gap-3', layout === 'stack' ? 'flex-col' : 'flex-col sm:flex-row sm:flex-wrap sm:justify-center']}>
+    {keys.map((k, i) => (
+      <a href={urlFor(k)} target="_blank" rel="noopener" class={i === 0 ? primaryClass : 'btn btn-outline'} data-track="marketplace" data-marketplace={k} data-track-label={trackLabel}>
+        Beli di {site.marketplaces[k].label}
+      </a>
+    ))}
+  </div>
+)}
