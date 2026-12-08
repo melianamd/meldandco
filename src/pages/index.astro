@@ -9,7 +9,6 @@ import { products, lookbook, getProduct } from '../data/products';
 import { getImage } from 'astro:assets';
 import heroPhoto from '../../asset/images/DSCF0130.jpg';
 
-const totalColors = products.reduce((n, p) => n + p.colors.length, 0);
 const lookProduct = getProduct(lookbook.productSlug) ?? products[0];
 const lookColor = lookProduct.colors.find((c) => c.slug === lookbook.colorSlug) ?? lookProduct.colors[0];
 
@@ -30,7 +29,6 @@ const storyImages = ['', ''];
           <a href="#collection" class="btn btn-primary">Shop the Collection</a>
           <a href="/our-story" class="btn btn-outline">Our Story</a>
         </div>
-        <span class="text-[13px] text-muted tracking-wide">{products.length} styles, {totalColors} colors</span>
       </div>
       <div class="order-1 md:order-2 md:flex-[1.35_1_460px] -mx-6 md:mx-0 h-[460px] md:h-[680px]">
         <Photo src={heroImage} alt="Model wearing the Bella Dress in Blue, holding a handbag" class="object-[50%_65%]" tone="#D9C6BC" label="Hero photo" dress="lg" eager />
