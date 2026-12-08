@@ -3,3 +3,7 @@ dist/
 .astro/
 .env
 .DS_Store
+
+# Foto mentah: hanya foto yang dipakai situs yang di-commit
+asset/images/*
+!asset/images/DSCF0130.jpg

@@ -13,7 +13,7 @@ export const site = {
   announcement: 'Tersedia di Shopee & TikTok Shop — pilih model favoritmu untuk membeli',
 
   // Nomor WhatsApp format internasional TANPA tanda + dan spasi, contoh: 6281234567890
-  whatsapp: '62XXXXXXXXXX',
+  whatsapp: '6282195521251',
 
   // Link toko di tiap marketplace (halaman toko, bukan produk).
   // Link per produk diisi di src/data/products.ts

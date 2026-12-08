@@ -6,13 +6,16 @@ import TrustStrip from '../components/TrustStrip.astro';
 import MarketplaceButtons from '../components/MarketplaceButtons.astro';
 import Faq from '../components/Faq.astro';
 import { products, lookbook, getProduct } from '../data/products';
+import { getImage } from 'astro:assets';
+import heroPhoto from '../../asset/images/DSCF0130.jpg';
 
 const totalColors = products.reduce((n, p) => n + p.colors.length, 0);
 const lookProduct = getProduct(lookbook.productSlug) ?? products[0];
 const lookColor = lookProduct.colors.find((c) => c.slug === lookbook.colorSlug) ?? lookProduct.colors[0];
 
 // Foto hero & cerita: isi path-nya setelah foto tersedia, contoh '/images/hero.webp'
-const heroImage = '';
+// Hero dioptimasi otomatis oleh Astro (JPG 2,4 MB → WebP lebar 1400px)
+const heroImage = (await getImage({ src: heroPhoto, width: 1400, format: 'webp', quality: 80 })).src;
 const storyImages = ['', ''];
 ---
 <BaseLayout>
@@ -30,7 +33,7 @@ const storyImages = ['', ''];
         <span class="text-[13px] text-muted tracking-wide">{products.length} model, {totalColors} pilihan warna</span>
       </div>
       <div class="order-1 md:order-2 md:flex-[1.35_1_460px] -mx-6 md:mx-0 h-[460px] md:h-[680px]">
-        <Photo src={heroImage} alt="Model mengenakan dress Meld & Co di dekat jendela" tone="#D9C6BC" label="Foto hero · model dekat jendela, cahaya pagi" dress="lg" eager />
+        <Photo src={heroImage} alt="Model mengenakan dress abu-abu Meld & Co sambil membawa tas" class="object-[50%_30%]" tone="#D9C6BC" label="Foto hero · model dekat jendela, cahaya pagi" dress="lg" eager />
       </div>
     </div>
   </section>
