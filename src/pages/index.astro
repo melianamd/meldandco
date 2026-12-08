@@ -23,17 +23,17 @@ const storyImages = ['', ''];
   <section class="container-page pt-2 md:pt-6 pb-16 md:pb-24">
     <div class="flex flex-col md:flex-row md:items-end gap-8 md:gap-12">
       <div class="order-2 md:order-1 md:flex-[1_1_380px] flex flex-col gap-6 md:gap-7 md:pb-8 hero-reveal">
-        <span class="eyebrow">Koleksi Perdana</span>
-        <h1 class="display text-[46px] sm:text-6xl lg:text-[88px] leading-[1.02]">Dress yang tenang, untuk <em>hari-harimu.</em></h1>
-        <p class="text-muted text-[17px] max-w-md">Potongan sederhana, bahan yang jatuh lembut, dan warna-warna bumi yang mudah dipadukan — dari pagi di kantor sampai sore bersama keluarga.</p>
-        <div class="flex flex-col sm:flex-row gap-3">
-          <a href="#koleksi" class="btn btn-primary">Lihat Koleksi</a>
-          <a href="/cerita" class="btn btn-outline">Cerita Kami</a>
+        <span class="eyebrow">The Debut Collection</span>
+        <h1 class="display text-[46px] sm:text-6xl lg:text-[88px] leading-[1.02]">Effortless today, <em>timeless always.</em></h1>
+        <p class="text-muted text-[17px] max-w-md">Clean, timeless cuts that take no effort to style — polished enough for semi-formal events, easy enough for a day at the mall.</p>
+        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+          <a href="#collection" class="btn btn-primary">Shop the Collection</a>
+          <a href="/our-story" class="btn btn-outline">Our Story</a>
         </div>
-        <span class="text-[13px] text-muted tracking-wide">{products.length} model, {totalColors} pilihan warna</span>
+        <span class="text-[13px] text-muted tracking-wide">{products.length} styles, {totalColors} colors</span>
       </div>
       <div class="order-1 md:order-2 md:flex-[1.35_1_460px] -mx-6 md:mx-0 h-[460px] md:h-[680px]">
-        <Photo src={heroImage} alt="Model mengenakan dress abu-abu Meld & Co sambil membawa tas" class="object-[50%_30%]" tone="#D9C6BC" label="Foto hero · model dekat jendela, cahaya pagi" dress="lg" eager />
+        <Photo src={heroImage} alt="Model wearing the Bella Dress in Blue, holding a handbag" class="object-[50%_65%]" tone="#D9C6BC" label="Hero photo" dress="lg" eager />
       </div>
     </div>
   </section>
@@ -41,22 +41,22 @@ const storyImages = ['', ''];
   <!-- INTRO BRAND -->
   <section class="bg-sand px-6 py-16 md:py-28">
     <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-6 md:gap-7">
-      <span class="eyebrow">Tentang Meld &amp; Co</span>
-      <p class="font-serif text-[26px] md:text-[42px] leading-[1.3]">“Meld” berarti menyatu. Kami membuat dress yang menyatu dengan ritmemu — <em>nyaman dipakai lama, tetap rapi di setiap momen.</em></p>
-      <a href="/cerita" class="text-link">Baca cerita kami</a>
+      <span class="eyebrow">About Meld &amp; Co</span>
+      <p class="font-serif text-[26px] md:text-[42px] leading-[1.3]">To “meld” is to blend together. We make dresses that blend into your rhythm — <em>comfortable all day, polished for every moment.</em></p>
+      <a href="/our-story" class="text-link">Read our story</a>
     </div>
   </section>
 
   <!-- KOLEKSI -->
-  <section id="koleksi" class="py-16 md:py-28 scroll-mt-6">
+  <section id="collection" class="py-16 md:py-28 scroll-mt-6">
     <div class="container-page flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8 md:mb-12">
       <div class="flex flex-col gap-3">
         <span class="eyebrow">The Collection</span>
-        <h2 class="display text-[38px] md:text-6xl">Lima model, satu bahasa.</h2>
+        <h2 class="display text-[38px] md:text-6xl">Three styles, one language.</h2>
       </div>
-      <p class="text-muted max-w-sm">Setiap model hadir dalam lima warna. Pilih model untuk melihat detail, size chart, dan link pembelian.</p>
+      <p class="text-muted max-w-sm">Each style comes in three colors. Choose a style to see the details, size chart, and where to buy.</p>
     </div>
-    <div class="scroll-row flex md:grid md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-6 md:scroll-px-0 px-6 md:w-full md:max-w-[80rem] md:mx-auto md:px-8 pb-2">
+    <div class="scroll-row flex md:grid md:grid-cols-3 gap-4 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-6 md:scroll-px-0 px-6 md:w-full md:max-w-[80rem] md:mx-auto md:px-8 pb-2">
       {products.map((p) => <ProductCard product={p} class="flex-none w-[200px] md:w-auto snap-start" />)}
     </div>
   </section>
@@ -65,19 +65,19 @@ const storyImages = ['', ''];
   <section id="lookbook" class="md:w-full md:max-w-[80rem] md:mx-auto md:px-8 pb-16 md:pb-28 scroll-mt-6">
     <div class="flex flex-col md:flex-row gap-6 md:gap-14 md:items-center">
       <div class="md:flex-[1.2_1_440px] h-[440px] md:h-[640px]">
-        <Photo src={lookbook.image} alt={`${lookProduct.name} warna ${lookColor.name} dalam styling outdoor`} tone="#CDB4A2" label="Foto lookbook · styling lengkap, outdoor" dress="lg" />
+        <Photo src={lookbook.image} alt={`${lookProduct.name} in ${lookColor.name}, styled outdoors`} tone="#CDB4A2" label="Lookbook photo · full outfit, outdoors" dress="lg" />
       </div>
       <div class="px-6 md:px-0 md:flex-[1_1_360px] flex flex-col gap-5 md:gap-6">
         <span class="eyebrow">Shop the Look</span>
-        <h2 class="display text-[38px] md:text-6xl">Sore yang <em>pelan.</em></h2>
-        <p class="text-muted max-w-md">Satu dress, tiga cara memakainya — untuk kerja, akhir pekan, dan acara keluarga.</p>
+        <h2 class="display text-[38px] md:text-6xl">Slow <em>afternoons.</em></h2>
+        <p class="text-muted max-w-md">One dress, many ways to wear it — from semi-formal occasions to weekend hangouts.</p>
         <div class="hidden md:flex gap-4">
-          <div class="flex-1 h-[200px]"><Photo src={lookbook.detailImages[0]} alt="Detail bahan" tone="#D8C2C3" label="Detail bahan" dress={false} /></div>
-          <div class="flex-1 h-[200px]"><Photo src={lookbook.detailImages[1]} alt="Detail siluet" tone="#E6D8C7" label="Detail siluet" dress={false} /></div>
+          <div class="flex-1 h-[200px]"><Photo src={lookbook.detailImages[0]} alt="Fabric detail" tone="#D8C2C3" label="Fabric detail" dress={false} /></div>
+          <div class="flex-1 h-[200px]"><Photo src={lookbook.detailImages[1]} alt="Silhouette detail" tone="#E6D8C7" label="Silhouette detail" dress={false} /></div>
         </div>
-        <a href={`/koleksi/${lookProduct.slug}?warna=${lookColor.slug}`} class="group flex items-center justify-between gap-4 py-4 border-y border-espresso/20">
+        <a href={`/collection/${lookProduct.slug}?color=${lookColor.slug}`} class="group flex items-center justify-between gap-4 py-4 border-y border-espresso/20">
           <span class="font-serif text-xl md:text-[22px] group-hover:text-mocha transition-colors">{lookProduct.name} — {lookColor.name}</span>
-          <span class="text-xs tracking-[0.12em] uppercase">Lihat</span>
+          <span class="text-xs tracking-[0.12em] uppercase">View</span>
         </a>
       </div>
     </div>
@@ -86,26 +86,26 @@ const storyImages = ['', ''];
   <TrustStrip />
 
   <!-- CERITA -->
-  <section id="cerita" class="container-page py-16 md:py-28">
+  <section id="story" class="container-page py-16 md:py-28">
     <div class="flex flex-col-reverse md:flex-row gap-8 md:gap-14 md:items-center">
       <div class="md:flex-[1_1_360px] flex flex-col gap-5 md:gap-6">
-        <span class="eyebrow">Cerita Kami</span>
-        <h2 class="display text-[36px] md:text-6xl">Siapa di balik <em class="whitespace-nowrap">Meld &amp; Co.</em></h2>
-        <p class="text-muted max-w-md">[Cerita singkat founder: kenapa memulai Meld &amp; Co, bagaimana memilih bahan, dan apa yang ingin dirasakan perempuan saat memakai dress-nya.]</p>
-        <a href="/cerita" class="text-link self-start">Baca selengkapnya</a>
+        <span class="eyebrow">Our Story</span>
+        <h2 class="display text-[36px] md:text-6xl">The people behind <em class="whitespace-nowrap">Meld &amp; Co.</em></h2>
+        <p class="text-muted max-w-md">[A short founder story: why you started Meld &amp; Co, how you choose your fabrics, and how you want women to feel wearing your dresses.]</p>
+        <a href="/our-story" class="text-link self-start">Read more</a>
       </div>
       <div class="md:flex-[1.2_1_440px] flex gap-4 items-end">
-        <div class="flex-[1.4_1_0] h-[300px] md:h-[520px]"><Photo src={storyImages[0]} alt="Founder Meld & Co di studio" tone="#E2CFC6" label="Foto founder · di studio" dress={false} /></div>
-        <div class="hidden sm:block flex-[1_1_0] h-[360px]"><Photo src={storyImages[1]} alt="Proses memilih kain dan pola" tone="#D9D3C2" label="Proses · kain & pola" dress={false} /></div>
+        <div class="flex-[1.4_1_0] h-[300px] md:h-[520px]"><Photo src={storyImages[0]} alt="Meld & Co founder in the studio" tone="#E2CFC6" label="Founder photo · in the studio" dress={false} /></div>
+        <div class="hidden sm:block flex-[1_1_0] h-[360px]"><Photo src={storyImages[1]} alt="Choosing fabrics and patterns" tone="#D9D3C2" label="Process · fabrics & patterns" dress={false} /></div>
       </div>
     </div>
   </section>
 
   <!-- CTA MARKETPLACE -->
-  <section id="belanja" class="bg-mauve px-6 py-16 md:py-24 scroll-mt-6">
+  <section id="shop" class="bg-mauve px-6 py-16 md:py-24 scroll-mt-6">
     <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-5 md:gap-6">
-      <h2 class="display text-[36px] md:text-6xl">Sudah menemukan <em>yang kamu suka?</em></h2>
-      <p class="max-w-md">Semua transaksi diproses di marketplace resmi kami. Pilih tempat belanja favoritmu.</p>
+      <h2 class="display text-[36px] md:text-6xl">Found <em>the one?</em></h2>
+      <p class="max-w-md">All orders are processed through our official marketplace stores. Shop wherever you prefer.</p>
       <div class="w-full sm:w-auto pt-2">
         <MarketplaceButtons theme="onMauve" trackLabel="home-cta" />
       </div>
@@ -115,24 +115,24 @@ const storyImages = ['', ''];
   <!-- CARA ORDER + FAQ -->
   <section class="max-w-3xl mx-auto px-6 md:px-8 py-16 md:py-28 flex flex-col gap-10">
     <div class="flex flex-col gap-3 md:text-center">
-      <span class="eyebrow">Cara Order</span>
-      <h2 class="display text-[36px] md:text-[52px]">Belanja dalam tiga langkah.</h2>
+      <span class="eyebrow">How to Order</span>
+      <h2 class="display text-[36px] md:text-[52px]">Shop in three easy steps.</h2>
     </div>
     <ol class="grid sm:grid-cols-3 gap-6">
       <li class="flex sm:flex-col gap-4 sm:gap-2 items-baseline sm:items-start">
         <span class="font-serif text-4xl text-mocha">1</span>
-        <div><div class="font-semibold">Pilih model &amp; warna</div><div class="text-sm text-muted">Cek detail dan size chart di halaman produk.</div></div>
+        <div><div class="font-semibold">Choose a style &amp; color</div><div class="text-sm text-muted">Check the details and size chart on the product page.</div></div>
       </li>
       <li class="flex sm:flex-col gap-4 sm:gap-2 items-baseline sm:items-start">
         <span class="font-serif text-4xl text-mocha">2</span>
-        <div><div class="font-semibold">Klik tombol marketplace</div><div class="text-sm text-muted">Kamu diarahkan ke toko resmi kami.</div></div>
+        <div><div class="font-semibold">Tap a marketplace button</div><div class="text-sm text-muted">You will be taken to our official store.</div></div>
       </li>
       <li class="flex sm:flex-col gap-4 sm:gap-2 items-baseline sm:items-start">
         <span class="font-serif text-4xl text-mocha">3</span>
-        <div><div class="font-semibold">Checkout di sana</div><div class="text-sm text-muted">Bayar dan lacak pesanan seperti biasa.</div></div>
+        <div><div class="font-semibold">Check out there</div><div class="text-sm text-muted">Pay and track your order as usual.</div></div>
       </li>
     </ol>
     <Faq limit={3} />
-    <a href="/cara-order#faq" class="text-link self-start md:self-center">Lihat semua pertanyaan</a>
+    <a href="/how-to-order#faq" class="text-link self-start md:self-center">See all questions</a>
   </section>
 </BaseLayout>

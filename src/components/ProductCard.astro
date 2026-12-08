@@ -7,7 +7,7 @@ interface Props { product: Product; class?: string; }
 const { product, class: className = '' } = Astro.props;
 const cover = product.colors[0]?.images[0];
 ---
-<a href={`/koleksi/${product.slug}`} class:list={['group flex flex-col gap-3.5 no-underline', className]}>
+<a href={`/collection/${product.slug}`} class:list={['group flex flex-col gap-3.5 no-underline', className]}>
   <div class="relative aspect-[3/4] overflow-hidden">
     <Photo src={cover} alt={`${product.name}, ${product.colors[0]?.name}`} tone={product.coverTone} dress="md" class="transition-transform duration-700 group-hover:scale-[1.03]" />
     <span class="absolute left-3 top-3 text-[11px] tracking-[0.16em] uppercase">No. {product.no}</span>
@@ -15,7 +15,7 @@ const cover = product.colors[0]?.images[0];
   <div class="flex flex-col gap-1">
     <span class="font-serif text-[22px] md:text-2xl leading-tight group-hover:text-mocha transition-colors">{product.name}</span>
     <span class="text-sm text-muted">{formatPrice(product.price)}</span>
-    <span class="flex gap-1.5 pt-1.5" aria-label={`${product.colors.length} pilihan warna`}>
+    <span class="flex gap-1.5 pt-1.5" aria-label={`${product.colors.length} colors available`}>
       {product.colors.map((c) => (
         <span class="w-3.5 h-3.5 rounded-full shadow-[inset_0_0_0_1px_rgb(59_47_42/0.2)]" style={`background:${c.hex}`} title={c.name}></span>
       ))}

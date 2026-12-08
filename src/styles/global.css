@@ -82,6 +82,7 @@
     align-items: center;
     justify-content: center;
     min-height: 3.25rem;
+    white-space: nowrap;
     padding-inline: 2rem;
     font-size: 0.8125rem;
     letter-spacing: 0.14em;

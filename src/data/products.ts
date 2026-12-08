@@ -1,11 +1,11 @@
 // =============================================================
 //  KATALOG PRODUK MELD & CO
-//  5 model × 5 warna. Edit nama, harga, deskripsi, link marketplace,
+//  Koleksi launching: 3 model × 3 warna. Edit nama, harga, deskripsi, link marketplace,
 //  dan daftar foto di sini — halaman website ikut berubah otomatis.
 //
-//  FOTO: simpan di  public/images/products/<slug-model>/
+//  FOTO: simpan di  public/images/products/<slug-model>/  (contoh: nara-dress)
 //        lalu tulis path-nya di `images`, contoh:
-//        images: ['/images/products/model-01/cream-1.webp', '/images/products/model-01/cream-2.webp']
+//        images: ['/images/products/nara-dress/cream-1.webp', '/images/products/nara-dress/cream-2.webp']
 //  Selama `images` masih kosong, website menampilkan placeholder berwarna.
 // =============================================================
 
@@ -46,54 +46,67 @@ export interface Product {
   sizeChart: SizeRow[];
 }
 
-// Palet warna contoh — ganti nama/hex sesuai warna kain asli tiap model
-const defaultColors = (): ProductColor[] => [
-  { name: 'Cream', slug: 'cream', hex: '#EFE4D2', tone: '#E9DDCB', images: [] },
-  { name: 'Mocha', slug: 'mocha', hex: '#7A5A48', tone: '#C2A692', images: [] },
-  { name: 'Dusty Mauve', slug: 'dusty-mauve', hex: '#B4939A', tone: '#D5BDC0', images: [] },
-  { name: 'Sage', slug: 'sage', hex: '#A3A88E', tone: '#C8CBB7', images: [] },
-  { name: 'Espresso', slug: 'espresso', hex: '#3B2F2A', tone: '#A8978C', images: [] },
-];
+// Palet warna launching. hex = bulatan swatch, tone = latar placeholder selama foto belum ada.
+// Sesuaikan hex dengan warna kain asli kalau perlu.
+const color = (name: string, slug: string, hex: string, tone: string): ProductColor => ({ name, slug, hex, tone, images: [] });
+
+const cream = () => color('Cream', 'cream', '#EFE4D2', '#E9DDCB');
+const mahogany = () => color('Mahogany', 'mahogany', '#6B3A2E', '#C4A49A');
+const black = () => color('Black', 'black', '#1F1C1B', '#A39C98');
+const lilac = () => color('Lilac', 'lilac', '#B7A7C8', '#D8CFE0');
+const blue = () => color('Blue', 'blue', '#8C9CB4', '#C9D1DD');
+const taupe = () => color('Taupe', 'taupe', '#8E7E70', '#CFC4B8');
 
 const defaultSizes = ['S', 'M', 'L', 'XL'];
 
 const defaultSizeChart = (): SizeRow[] =>
   defaultSizes.map((size) => ({ size, dada: '[cm]', pinggang: '[cm]', panjang: '[cm]', lengan: '[cm]' }));
 
-const base = (no: string, coverTone: string): Product => ({
+const base = (
+  no: string,
+  slug: string,
+  name: string,
+  summary: string,
+  coverTone: string,
+  colors: ProductColor[],
+): Product => ({
   no,
-  slug: `model-${no}`,
-  name: `[Nama Model ${no}]`,
+  slug,
+  name,
   price: null,
-  summary: '[Deskripsi singkat: siluet, jenis bahan, dan momen yang cocok untuk memakainya.]',
-  material: '[Jenis kain, komposisi, dan tekstur.]',
-  care: '[Cara mencuci dan menyetrika.]',
-  modelInfo: '[Tinggi model dan ukuran yang dipakai di foto.]',
+  summary,
+  material: '[Fabric type, composition, and texture.]',
+  care: '[Washing and ironing instructions.]',
+  modelInfo: '[Model height and the size she is wearing.]',
   coverTone,
   links: { shopee: '', tiktok: '', tokopedia: '' },
-  colors: defaultColors(),
+  colors,
   sizes: defaultSizes,
   sizeChart: defaultSizeChart(),
 });
 
 export const products: Product[] = [
-  base('01', '#E6D8C7'),
-  base('02', '#D8C2C3'),
-  base('03', '#CDB4A2'),
-  base('04', '#D9D3C2'),
-  base('05', '#E2CFC6'),
+  base('01', 'nara-dress', 'Nara Dress',
+    'A mini shirt dress with a clean, tailored cut — polished enough for semi-formal plans, easy enough for a day at the mall.',
+    '#E6D8C7', [cream(), mahogany(), black()]),
+  base('02', 'bella-dress', 'Bella Dress',
+    'A midi dress with a square neckline that softly frames the collarbone — effortlessly put-together from morning to night.',
+    '#C9D1DD', [blue(), lilac(), taupe()]),
+  base('03', 'serena-dress', 'Serena Dress',
+    'A midi dress with a side waist tie for a defined silhouette — just tie it and you are ready to go.',
+    '#D8CFE0', [lilac(), blue(), taupe()]),
 ];
 
 // Produk yang ditampilkan di section "Shop the Look" di Home
 export const lookbook = {
-  productSlug: 'model-02',
-  colorSlug: 'dusty-mauve',
+  productSlug: 'serena-dress',
+  colorSlug: 'lilac',
   image: '', // contoh: '/images/lookbook/sore.webp'
   detailImages: ['', ''] as [string, string],
 };
 
 export function formatPrice(price: number | null) {
-  if (price === null) return 'Rp [HARGA]';
+  if (price === null) return 'Rp [PRICE]';
   return 'Rp ' + price.toLocaleString('id-ID');
 }
 

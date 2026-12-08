@@ -5,12 +5,12 @@
 
 export const site = {
   name: 'Meld & Co',
-  tagline: 'Dress yang tenang, untuk hari-harimu.',
+  tagline: 'Effortless today, timeless always.',
   description:
-    'Meld & Co — dress dengan potongan sederhana, bahan yang jatuh lembut, dan warna-warna bumi yang mudah dipadukan. Belanja melalui marketplace resmi kami.',
+    'Meld & Co — effortless, timeless dresses for semi-formal events and everyday outings. Shop through our official marketplace stores.',
 
   // Teks kecil di bar paling atas
-  announcement: 'Tersedia di Shopee & TikTok Shop — pilih model favoritmu untuk membeli',
+  announcement: 'Available on Shopee & TikTok Shop — pick your favorite style to shop',
 
   // Nomor WhatsApp format internasional TANPA tanda + dan spasi, contoh: 6281234567890
   whatsapp: '6282195521251',
@@ -38,20 +38,20 @@ export type MarketplaceKey = keyof typeof site.marketplaces;
 // Pertanyaan yang tampil di Home & halaman Cara Order
 export const faqs: { q: string; a: string }[] = [
   {
-    q: 'Bagaimana cara order?',
-    a: 'Pilih model dan warna di website ini, klik tombol marketplace (Shopee, TikTok Shop, atau Tokopedia), lalu selesaikan checkout di sana seperti biasa.',
+    q: 'How do I order?',
+    a: 'Choose a style and color on this website, tap a marketplace button (Shopee, TikTok Shop, or Tokopedia), then check out there as usual.',
   },
   {
-    q: 'Bagaimana memilih ukuran yang pas?',
-    a: 'Bandingkan lingkar dada dan panjang di size chart dengan dress favoritmu di rumah. Masih ragu? Tanya kami lewat WhatsApp, kami bantu pilihkan.',
+    q: 'How do I find the right size?',
+    a: 'Compare the bust and length in our size chart with a dress you already love. Still unsure? Message us on WhatsApp and we will help you choose.',
   },
   {
-    q: 'Apakah bisa tukar ukuran?',
-    a: '[Tulis kebijakan tukar ukuran / retur di sini.]',
+    q: 'Can I exchange for a different size?',
+    a: '[Write your size exchange / return policy here.]',
   },
   {
-    q: 'Berapa lama pengiriman?',
-    a: '[Tulis estimasi waktu proses pesanan dan kota asal pengiriman di sini.]',
+    q: 'How long does shipping take?',
+    a: '[Write your order processing time and shipping origin city here.]',
   },
 ];
 
