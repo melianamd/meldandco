@@ -31,6 +31,11 @@ export const site = {
   // Isi dengan Measurement ID Google Analytics 4 (contoh: G-ABC123XYZ) untuk melacak klik tombol marketplace.
   // Biarkan kosong '' kalau belum dipakai.
   ga4Id: '',
+
+  // Tampilkan bagian "About Meld & Co" & "Our Story" di beranda, plus menu & tombol Our Story.
+  // Untuk memunculkan lagi: ubah jadi true, DAN ganti nama file
+  // src/pages/_our-story.astro  →  src/pages/our-story.astro  (hapus garis bawah di depan).
+  showStory: false,
 } as const;
 
 export type MarketplaceKey = keyof typeof site.marketplaces;

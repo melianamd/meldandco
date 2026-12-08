@@ -2,10 +2,12 @@
 import type { Product } from '../data/products';
 import { formatPrice } from '../data/products';
 import Photo from './Photo.astro';
+import { imageSrc } from '../lib/image';
 
 interface Props { product: Product; class?: string; }
 const { product, class: className = '' } = Astro.props;
-const cover = product.colors[0]?.images[0];
+const coverImage = product.colors[0]?.images[0];
+const cover = coverImage ? await imageSrc(coverImage, 800) : undefined;
 ---
 <a href={`/collection/${product.slug}`} class:list={['group flex flex-col gap-3.5 no-underline', className]}>
   <div class="relative aspect-[3/4] overflow-hidden">

@@ -6,16 +6,17 @@ import TrustStrip from '../components/TrustStrip.astro';
 import MarketplaceButtons from '../components/MarketplaceButtons.astro';
 import Faq from '../components/Faq.astro';
 import { products, lookbook, getProduct } from '../data/products';
+import { site } from '../data/site';
 import { getImage } from 'astro:assets';
 import heroPhoto from '../../asset/images/DSCF0130.jpg';
+import founderPhoto from '../../asset/images/founder.png';
 
 const lookProduct = getProduct(lookbook.productSlug) ?? products[0];
 const lookColor = lookProduct.colors.find((c) => c.slug === lookbook.colorSlug) ?? lookProduct.colors[0];
 
-// Foto hero & cerita: isi path-nya setelah foto tersedia, contoh '/images/hero.webp'
-// Hero dioptimasi otomatis oleh Astro (JPG 2,4 MB → WebP lebar 1400px)
+// Foto hero & founder disimpan di asset/images/ dan dioptimasi otomatis oleh Astro ke WebP
 const heroImage = (await getImage({ src: heroPhoto, width: 1400, format: 'webp', quality: 80 })).src;
-const storyImages = ['', ''];
+const storyImage = (await getImage({ src: founderPhoto, width: 800, format: 'webp', quality: 80 })).src;
 ---
 <BaseLayout>
   <!-- HERO -->
@@ -24,10 +25,10 @@ const storyImages = ['', ''];
       <div class="order-2 md:order-1 md:flex-[1_1_380px] flex flex-col gap-6 md:gap-7 md:pb-8 hero-reveal">
         <span class="eyebrow">The Debut Collection</span>
         <h1 class="display text-[46px] sm:text-6xl lg:text-[88px] leading-[1.02]">Effortless today, <em>timeless always.</em></h1>
-        <p class="text-muted text-[17px] max-w-md">Clean, timeless cuts that take no effort to style — polished enough for semi-formal events, easy enough for a day at the mall.</p>
+        <p class="text-muted text-[17px] max-w-md">Clean, timeless cuts that take no effort to style — polished enough for semi-formal events, easy enough for a casual day out.</p>
         <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3">
           <a href="#collection" class="btn btn-primary">Shop the Collection</a>
-          <a href="/our-story" class="btn btn-outline">Our Story</a>
+          {site.showStory && <a href="/our-story" class="btn btn-outline">Our Story</a>}
         </div>
       </div>
       <div class="order-1 md:order-2 md:flex-[1.35_1_460px] -mx-6 md:mx-0 h-[460px] md:h-[680px]">
@@ -36,7 +37,8 @@ const storyImages = ['', ''];
     </div>
   </section>
 
-  <!-- INTRO BRAND -->
+  <!-- INTRO BRAND (disembunyikan selama site.showStory = false) -->
+  {site.showStory && (
   <section class="bg-sand px-6 py-16 md:py-28">
     <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-6 md:gap-7">
       <span class="eyebrow">About Meld &amp; Co</span>
@@ -44,6 +46,7 @@ const storyImages = ['', ''];
       <a href="/our-story" class="text-link">Read our story</a>
     </div>
   </section>
+  )}
 
   <!-- KOLEKSI -->
   <section id="collection" class="py-16 md:py-28 scroll-mt-6">
@@ -83,21 +86,23 @@ const storyImages = ['', ''];
 
   <TrustStrip />
 
-  <!-- CERITA -->
+  <!-- CERITA (disembunyikan selama site.showStory = false) -->
+  {site.showStory && (
   <section id="story" class="container-page py-16 md:py-28">
     <div class="flex flex-col-reverse md:flex-row gap-8 md:gap-14 md:items-center">
       <div class="md:flex-[1_1_360px] flex flex-col gap-5 md:gap-6">
         <span class="eyebrow">Our Story</span>
-        <h2 class="display text-[36px] md:text-6xl">The people behind <em class="whitespace-nowrap">Meld &amp; Co.</em></h2>
-        <p class="text-muted max-w-md">[A short founder story: why you started Meld &amp; Co, how you choose your fabrics, and how you want women to feel wearing your dresses.]</p>
+        <h2 class="display text-[36px] md:text-6xl">Why <em class="whitespace-nowrap">Meld &amp; Co.</em></h2>
+        <p class="text-muted max-w-md">We believe dressing well shouldn’t be complicated. That’s why we’re starting small — three timeless styles, each one made with care.</p>
         <a href="/our-story" class="text-link self-start">Read more</a>
       </div>
       <div class="md:flex-[1.2_1_440px] flex gap-4 items-end">
-        <div class="flex-[1.4_1_0] h-[300px] md:h-[520px]"><Photo src={storyImages[0]} alt="Meld & Co founder in the studio" tone="#E2CFC6" label="Founder photo · in the studio" dress={false} /></div>
-        <div class="hidden sm:block flex-[1_1_0] h-[360px]"><Photo src={storyImages[1]} alt="Choosing fabrics and patterns" tone="#D9D3C2" label="Process · fabrics & patterns" dress={false} /></div>
+        <div class="flex-[1.4_1_0] h-[300px] md:h-[520px]"><Photo src={storyImage} alt="The founder of Meld & Co" class="object-[45%_30%]" tone="#E2CFC6" label="Founder photo" dress={false} /></div>
+        <div class="hidden sm:block flex-[1_1_0] h-[360px]"><Photo alt="Choosing fabrics and patterns" tone="#D9D3C2" label="Process · fabrics & patterns" dress={false} /></div>
       </div>
     </div>
   </section>
+  )}
 
   <!-- CTA MARKETPLACE -->
   <section id="shop" class="bg-mauve px-6 py-16 md:py-24 scroll-mt-6">

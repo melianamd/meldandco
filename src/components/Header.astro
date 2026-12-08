@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 const nav = [
   { href: '/#collection', label: 'Collection' },
   { href: '/#lookbook', label: 'Lookbook' },
-  { href: '/our-story', label: 'Our Story' },
+  ...(site.showStory ? [{ href: '/our-story', label: 'Our Story' }] : []),
   { href: '/how-to-order', label: 'How to Order' },
 ];
 ---

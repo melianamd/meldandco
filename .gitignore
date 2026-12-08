@@ -7,3 +7,8 @@ dist/
 # Foto mentah: hanya foto yang dipakai situs yang di-commit
 asset/images/*
 !asset/images/DSCF0130.jpg
+!asset/images/founder.png
+!asset/images/DSCF9542.jpg
+!asset/images/DSCF0082.jpg
+!asset/images/DSCF9679.jpg
+!asset/images/DSCF9807.jpg

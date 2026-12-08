@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import { getImage } from 'astro:assets';
+import founderPhoto from '../../asset/images/founder.png';
+
+// Foto founder dioptimasi otomatis oleh Astro (PNG → WebP)
+const founderImage = (await getImage({ src: founderPhoto, width: 1000, format: 'webp', quality: 80 })).src;
+---
+<BaseLayout title="Our Story" description="Why Meld & Co exists — timeless, comfortable dresses that make looking put-together feel effortless.">
+  <section class="container-page pt-6 md:pt-10">
+    <div class="flex flex-col md:flex-row md:items-center gap-8 md:gap-14">
+      <div class="md:flex-[1_1_0] flex flex-col gap-6">
+        <span class="eyebrow">Our Story</span>
+        <h1 class="display text-[46px] md:text-6xl lg:text-7xl">Why <em class="whitespace-nowrap">Meld &amp; Co.</em></h1>
+        <p class="font-serif text-2xl md:text-3xl leading-snug max-w-xl">To “meld” is to blend together — dresses that blend into the rhythm of your day.</p>
+      </div>
+      <!-- Foto founder vertikal (rasio 2:3). Tinggi maksimal 520px dan tidak melebihi layar, lebar mengikuti tinggi -->
+      <div class="-mx-6 md:mx-0 overflow-hidden aspect-[4/5] md:aspect-[2/3] md:flex-none md:h-[min(520px,calc(100svh-200px))] md:min-h-[360px]">
+        <Photo src={founderImage} alt="The founder of Meld & Co" class="object-[45%_35%]" tone="#E2CFC6" label="Founder photo" dress={false} eager />
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page py-16 md:py-24 grid md:grid-cols-[1fr_2fr] gap-8 md:gap-16">
+    <h2 class="display text-[34px] md:text-5xl">What we believe</h2>
+    <div class="flex flex-col gap-5 text-[17px] text-muted max-w-2xl">
+      <p>We believe dressing well shouldn’t be complicated. Meld &amp; Co is for women who want to look put-together for every occasion — without changing outfits again and again or spending ages in front of the mirror.</p>
+      <p>That’s why we focus on the simple things that matter: timeless cuts, fabrics that stay comfortable all day, and colors that are easy to pair. We’re starting with a small collection of just three styles, so every dress gets the attention it deserves.</p>
+    </div>
+  </section>
+
+  <section class="bg-sand py-16 md:py-24">
+    <div class="container-page grid md:grid-cols-2 gap-8 md:gap-14 items-center">
+      <div class="h-[360px] md:h-[520px]"><Photo alt="Choosing fabrics and patterns" tone="#D9D3C2" label="Process · fabrics & patterns" dress={false} /></div>
+      <div class="flex flex-col gap-5">
+        <h2 class="display text-[34px] md:text-5xl">How we make them</h2>
+        <p class="text-muted text-[17px]">[Describe your process: choosing fabrics, pattern-making, sewing, and the final quality check before shipping.]</p>
+        <a href="/#collection" class="btn btn-primary self-start">Shop the Collection</a>
+      </div>
+    </div>
+  </section>
+
+  <TrustStrip />
+</BaseLayout>
